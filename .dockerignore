@@ -1,15 +1,14 @@
 .git
-  .gitignore
-  .venv
-  venv
-  __pycache__
-  *.pyc
-  .pytest_cache
-  mlruns
-  mlflow.db
-  models
-  data
-  evidencias
-  .env
-  *.zip
-  
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+mlruns
+mlflow.db
+models
+data
+evidencias
+.env
+*.zip
