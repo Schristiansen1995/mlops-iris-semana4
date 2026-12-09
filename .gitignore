@@ -1,0 +1,14 @@
+# Entorno virtual y caché de Python
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Datos, modelos y experimentos generados por el pipeline
+data/processed/
+models/
+mlruns/
+mlflow.db
+
+# Variables locales (no subir al repositorio)
+.env
