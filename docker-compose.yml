@@ -1,0 +1,51 @@
+# Dos servicios:
+#   mlflow -> servidor de tracking e interfaz web de MLflow (http://localhost:5000)
+#   api    -> API de inferencia FastAPI que carga el modelo desde MLflow (http://localhost:8000)
+# Pasos de uso en el README, sección "Cuarta parte".
+
+name: iris-mlops
+
+services:
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    image: iris-mlflow:3.17.2
+    container_name: iris-mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      # Base de datos y artefactos de MLflow persisten aunque se borre el contenedor.
+      - mlflow_data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: iris-api:2.1.0
+    container_name: iris-api
+    depends_on:
+      mlflow:
+        # La API solo arranca cuando MLflow responde en su healthcheck.
+        condition: service_healthy
+    environment:
+      # Dentro de la red de Compose, el servidor se llama "mlflow".
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      # Se toma del archivo .env (Run ID que imprime src/train.py).
+      MLFLOW_RUN_ID: ${MLFLOW_RUN_ID:-}
+      MLFLOW_MODEL_ARTIFACT: iris_model
+      LOW_CONFIDENCE_THRESHOLD: "0.60"
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+volumes:
+  mlflow_data:

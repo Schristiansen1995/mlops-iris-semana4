@@ -1,0 +1,11 @@
+# Versiones exactas para que el entorno sea reproducible.
+# Probado con Python 3.13.
+mlflow==3.17.2
+scikit-learn==1.9.1
+pandas==3.0.5
+joblib==1.6.0
+pytest==9.2.0
+# Segunda parte: servicio de inferencia (API)
+fastapi==0.165.0
+uvicorn==0.54.0
+httpx==0.29.0
