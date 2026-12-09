@@ -1,0 +1,14 @@
+tipo,caso,entrada,codigo_http,especie_esperada,especie_predicha,confianza,resultado,latencia_cliente_ms,tiempo_servidor_ms,tiempo_prediccion_ms,request_id
+valido,setosa_1,"{""sepal_length"": 5.1, ""sepal_width"": 3.5, ""petal_length"": 1.4, ""petal_width"": 0.2}",200,setosa,setosa,1.0,OK,147.149,126.01,104.168,3110efd49b5a44f883b5ae85f6253147
+valido,setosa_2,"{""sepal_length"": 4.9, ""sepal_width"": 3.0, ""petal_length"": 1.4, ""petal_width"": 0.2}",200,setosa,setosa,1.0,OK,87.183,61.925,46.581,9eec1d50db124fc18e6fe125992b59fb
+valido,versicolor_1,"{""sepal_length"": 7.0, ""sepal_width"": 3.2, ""petal_length"": 4.7, ""petal_width"": 1.4}",200,versicolor,versicolor,0.99,OK,63.767,36.386,25.728,0b486f307e7a4b009aafe30a182a683c
+valido,versicolor_2,"{""sepal_length"": 6.4, ""sepal_width"": 3.2, ""petal_length"": 4.5, ""petal_width"": 1.5}",200,versicolor,versicolor,0.98,OK,51.742,33.229,19.037,178d2aeb8e01407ca3adb4bdcbef189e
+valido,virginica_1,"{""sepal_length"": 6.3, ""sepal_width"": 3.3, ""petal_length"": 6.0, ""petal_width"": 2.5}",200,virginica,virginica,1.0,OK,69.161,47.512,35.784,da5e505baeeb43c38bb89b6d8e44df47
+valido,virginica_2,"{""sepal_length"": 5.8, ""sepal_width"": 2.7, ""petal_length"": 5.1, ""petal_width"": 1.9}",200,virginica,virginica,1.0,OK,39.393,20.625,12.116,a720480ae58144f6aa14f3faf8cc7761
+frontera,frontera_virginica_confusa,"{""sepal_length"": 6.0, ""sepal_width"": 3.0, ""petal_length"": 4.8, ""petal_width"": 1.8}",200,virginica,versicolor,0.53,INFORMATIVO,48.431,23.931,15.354,294b75c6a518452dac4e6103e5b56855
+invalido,valor_nulo,"{""sepal_length"": null, ""sepal_width"": 3.5, ""petal_length"": 1.4, ""petal_width"": 0.2}",422,,,,OK,30.859,8.065,,29e415c3b8f74c62a0c7f558e46f449c
+invalido,texto_en_lugar_de_numero,"{""sepal_length"": ""cinco"", ""sepal_width"": 3.5, ""petal_length"": 1.4, ""petal_width"": 0.2}",422,,,,OK,13.59,2.305,,f757ecce4ee4487e8bd4f7002215b473
+invalido,numero_entre_comillas,"{""sepal_length"": ""5.1"", ""sepal_width"": 3.5, ""petal_length"": 1.4, ""petal_width"": 0.2}",422,,,,OK,24.47,2.833,,d452bf2c1bbc4394b2d2a8a2543bf35e
+invalido,campo_faltante,"{""sepal_length"": 5.1, ""sepal_width"": 3.5, ""petal_length"": 1.4}",422,,,,OK,43.337,12.329,,9fe008ddfdda4b88a7ef337a0ab104a4
+invalido,fuera_de_rango,"{""sepal_length"": 20.0, ""sepal_width"": 3.5, ""petal_length"": 1.4, ""petal_width"": 0.2}",422,,,,OK,28.648,3.432,,8de8cdc6fee74a6ea35aecae6b1b40a6
+invalido,campo_extra,"{""sepal_length"": 5.1, ""sepal_width"": 3.5, ""petal_length"": 1.4, ""petal_width"": 0.2, ""color"": ""rojo""}",422,,,,OK,27.074,3.801,,c292ade4632d427aace9672e1e1150fe

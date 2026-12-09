@@ -1,0 +1,15 @@
+caso,medida,muestras,promedio_ms,mediana_ms,p95_ms,minimo_ms,maximo_ms
+setosa_1,cliente,20,46.927,41.899,82.43,25.695,98.143
+setosa_1,servidor_middleware,20,25.547,20.945,60.873,11.555,74.87
+setosa_2,cliente,20,42.936,43.022,59.625,21.986,60.365
+setosa_2,servidor_middleware,20,21.43,20.453,28.666,12.116,30.666
+versicolor_1,cliente,20,53.445,41.587,108.202,25.171,118.813
+versicolor_1,servidor_middleware,20,29.689,20.366,77.337,10.997,94.176
+versicolor_2,cliente,20,31.926,35.22,40.634,18.982,44.474
+versicolor_2,servidor_middleware,20,15.643,15.451,21.234,11.191,21.276
+virginica_1,cliente,20,38.741,40.221,43.62,27.727,47.045
+virginica_1,servidor_middleware,20,18.19,19.104,22.244,11.092,24.259
+virginica_2,cliente,20,44.217,41.339,60.193,31.273,76.155
+virginica_2,servidor_middleware,20,21.707,20.413,32.009,12.953,46.319
+TODOS,cliente,120,43.032,40.319,72.244,18.982,118.813
+TODOS,servidor_middleware,120,22.034,19.535,37.364,10.997,94.176
